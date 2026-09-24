@@ -16,6 +16,24 @@ else
     echo "[=] leakage-model-testing already cloned, skipping."
 fi
 
+# ------------------------------------------------------------
+# Upstream's src/config.py, zero_vectors.py, test_vectors.py only
+# cover a handful of built-in algorithms/libraries (libsodium,
+# cryptlib, nettle, rust, jade) and don't know about our own
+# benchmark suite at all. patches/ holds working replacements that
+# add every benchmark (salsa, sha512, ed25519, streamxor, secretbox,
+# poly1305, tea) plus the litmus-test cases (case_1-case_14, masked,
+# spectrev1/spectrev4) as their own FUNCTIONS entries, with matching
+# zero/test input vectors -- without these, run.sh fails immediately
+# with "unknown library 'salsa'; choose from ('libsodium', ...)".
+# Safe to re-run: always overwrites with the current patched version.
+# ------------------------------------------------------------
+echo "[*] Installing benchmark-suite config (config.py, zero_vectors.py, test_vectors.py, input_generator.py)..."
+cp patches/config.py leakage-model-testing/src/config.py
+cp patches/zero_vectors.py leakage-model-testing/src/zero_vectors.py
+cp patches/test_vectors.py leakage-model-testing/src/test_vectors.py
+cp patches/input_generator.py leakage-model-testing/src/input_generator.py
+
 if [ ! -d venv ]; then
     echo "[*] Creating venv..."
     python3 -m venv venv

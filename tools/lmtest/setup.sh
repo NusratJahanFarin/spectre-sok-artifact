@@ -53,6 +53,31 @@ cp patches/config.py leakage-model-testing/src/config.py
 cp patches/zero_vectors.py leakage-model-testing/src/zero_vectors.py
 cp patches/test_vectors.py leakage-model-testing/src/test_vectors.py
 cp patches/input_generator.py leakage-model-testing/src/input_generator.py
+cp patches/dumper.py leakage-model-testing/src/dumper.py
+
+# secretbox and poly1305 print "USAGE: <binary> <message>" and exit when
+# started without an argument, so gdb never reaches the breakpoint and the
+# dump has no registers (KeyError: 'rax'). Start them with a message.
+# Idempotent: the pattern no longer matches once patched.
+python3 - leakage-model-testing/src/dumper.py <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+old = "gdbin('r')\n"
+new = ("gdbin('r' + {'secretbox': ' ' + 'A' * 32, "
+       "'poly1305': ' ' + 'A' * 32}.get(library.name, ''))\n")
+if old in s:
+    open(p, 'w').write(s.replace(old, new))
+PY
+
+# Upstream's Fuzzer.start_constant() does `return None` when an
+# algorithm has no constant test vectors (sha512, ed25519, streamxor
+# have none), but runner.py unpacks the result as `duration, timed_out
+# = ...`, so `./run.sh -c sha512 sha512` dies with "TypeError: cannot
+# unpack non-iterable NoneType object". Return a tuple instead; the
+# runner already skips the constant stage when duration is None.
+# Idempotent: the pattern no longer matches once patched.
+sed -i '/if not num_rounds:/{n;s/return None$/return None, False/}' leakage-model-testing/src/fuzzer.py
 
 # ------------------------------------------------------------
 # 3. Benchmark binaries. LMTest runs gdb on targets/<library>

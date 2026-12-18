@@ -86,7 +86,7 @@ for line in lines:
         if not line or line.startswith("--") or "q to quit" in line:
             continue
         # Match typical reg line: rax 0x40190d 4200717
-        match = re.match(r'(\S+)\s+(0x[0-9a-f]+)\s+(\d+)', line)
+        match = re.match(r'(\S+)\s+(0x[0-9a-f]+)\s+(-?\d+)', line)
         if match:
             name, hexval, decval = match.groups()
             regs[name] = int(hexval, 16)

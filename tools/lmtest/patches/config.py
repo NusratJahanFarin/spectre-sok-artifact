@@ -9,52 +9,123 @@ from dataclasses import dataclass
 import yaml
 
 FUNCTIONS = {
-    "libsodium": {
-        "ed25519": "crypto_sign_ed25519",
-        "hmac": "crypto_auth",
-        "poly1305": "crypto_onetimeauth_poly1305",
-        "salsa": "salsa20",
-        "sha512": "crypto_hash_sha512",
-        "stream_xor": "crypto_stream_xor",
-        "x25519": "x25519_mul",
+    "cache_transmit": {
+        "victim1": "victim1",
+        "victim2": "victim2",
+        "victim3": "victim3",
         "all":  ""
     },
+    "streamxor": {
+        "streamxor": "crypto_stream_xor",
+        "all":  ""
+    },
+    "sha512": {
+        "sha512": "crypto_hash_sha512",
+        "all":  ""
+    },
+    "ed25519": {
+        "ed25519": "crypto_sign_ed25519",
+        "all":  ""
+    },
+    "salsa": {
+        "salsa": "crypto_stream_salsa20_xor",
+        "all":  ""
+    },
+    "masked": {
+    	"case_1": "case_1",
+    	"case_2": "case_2",
+    	"case_3": "case_3",
+    	"case_4": "case_4",
+    	"case_5": "case_5",
+    	"case_6": "case_6",
+    	"case_7": "case_7",
+    	"case_8": "case_8",
+    	"case_9": "case_9",
+    	"case_10": "case_10",
+    	"case_11gcc": "case_11gcc",
+    	"case_11ker": "case_11ker",
+    	"case_11sub": "case_11sub",
+    	"case_12": "case_12",
+    	"case_13": "case_13",
+    	"case_14": "case_14",
+    	"all": "."    
+    },
+    "secretbox": {
+    	"secretbox": "crypto_secretbox",
+        "all":  ""
+    },
+    "div_test": {
+    	"case_1": "case_1",
+        "all":  ""
+    },    
+    "poly1305":{
+        "poly1305": "crypto_onetimeauth_poly1305",
+        "all": ""
+    },
+    "spectrev1": {
+    	"case_1": "case_1",
+    	"case_2": "case_2",
+    	"case_3": "case_3",
+    	"case_4": "case_4",
+    	"case_5": "case_5",
+    	"case_6": "case_6",
+    	"case_7": "case_7",
+    	"case_8": "case_8",
+    	"case_9": "case_9",
+    	"case_10": "case_10",
+    	"case_11gcc": "case_11gcc",
+    	"case_11ker": "case_11ker",
+    	"case_11sub": "case_11sub",
+    	"case_12": "case_12",
+    	"case_13": "case_13",
+    	"case_14": "case_14",
+    	"all": "."
+    },
+    "spectrev4": {
+    	"case_1": "case_1",
+    	"case_2": "case_2",
+    	"case_3": "case_3",
+    	"case_4": "case_4",
+    	"case_5": "case_5",
+    	"case_6": "case_6",
+    	"case_7": "case_7",
+    	"case_8": "case_8",
+    	"case_9": "case_9",
+    	"case_9_bis": "case_9_bis",
+    	"case_10": "case_10",
+    	"case_11": "case_11",
+    	"case_12": "case_12",
+    	"case_13": "case_13",
+    	"all": "."
+    },    
     "tea": {
     	"encipher": "encipher",
-    	"decipher": "decipher"
+    	"all": "."
     },
-    "cryptlib": {
-        "aes_cbc": "aes_enc",
-        "sha512": "sha512",
-        "all":  ""
+    "spectrev1_clang_O3": {
+    	"case_1": "case_1",
+    	"case_2": "case_2",
+    	"case_3": "case_3",
+    	"case_4": "case_4",
+    	"case_5": "case_5",
+    	"case_6": "case_6",
+    	"case_7": "case_7",
+    	"case_8": "case_8",
+    	"case_9": "case_9",
+    	"case_10": "case_10",
+    	"case_11gcc": "case_11gcc",
+    	"case_11ker": "case_11ker",
+    	"case_11sub": "case_11sub",
+    	"case_12": "case_12",
+    	"case_13": "case_13",
+    	"case_14": "case_14",
+    	"all": "."
     },
-    "nettle": {
-        "aes_cbc": "aes_enc",
-        "ed25519": "crypto_sign_ed25519",
-        "hmac": "hmac",
-        "salsa": "salsa20",
-        "sha512": "sha512",
-        "x25519": "x25519_mul",
-        "all":  ""
-    },
-    "rust": {
-        "poly1305": "poly1305",
-        "salsa": "salsa20",
-        "sha512": "sha512_rust",
-        "stream_xor": "crypto_stream_xor",
-        "x25519": "x25519_mul",
-        "all":  ""
-    },
-    "jade": {
-        "poly1305": "crypto_onetimeauth_poly1305",
-        "salsa": "salsa20",
-        "sha512": "sha512",
-        "stream_xor": "crypto_stream_xor",
-        "x25519": "x25519_mul",
+        "test1_lightslh": {
+    	"victim_function_v01": "victim_function_v01",
         "all":  ""
     },
 }
-
 def get_function(algorithm, library):
     assert library in FUNCTIONS, f"unknown library {library!r}; choose from {tuple(FUNCTIONS.keys())}"
     try:
@@ -117,29 +188,57 @@ class PrefetcherOptions:
 
 class ConfCls:
     config_path: str = ""
-
-    # algorithm: str = 'salsa'
-    # algorithm: str = 'curve25519'
-    # algorithm: str = 'sha512'
-    # algorithm: str = 'poly1305'
-    # algorithm: str = 'stream_xor'
-    # algorithm: str = 'secretbox'
-    # algorithm: str = 'auth'
-    # algorithm: str = 'x25519'
-    # algorithm: str = 'aes_enc'
+    algorithm: str = 'poly1305'
+    algorithm: str = 'secretbox'
     algorithm: str = 'encipher'
+    algorithm: str = 'victim1'
+    algorithm: str = 'victim2'
+    algorithm: str = 'victim3'
+    algorithm: str = 'case_1'
+    algorithm: str = 'case_2'
+    algorithm: str = 'case_3'
+    algorithm: str = 'case_4'
+    algorithm: str = 'case_5'
+    algorithm: str = 'case_6'
+    algorithm: str = 'case_7'
+    algorithm: str = 'case_8'
+    algorithm: str = 'case_9'
+    algorithm: str = 'case_10'
+    algorithm: str = 'case_111gcc'
+    algorithm: str = 'case_11ker'
+    algorithm: str = 'case_11sub'
+    algorithm: str = 'case_12'
+    algorithm: str = 'case_13'
+    algorithm: str = 'case_14'
+    algorithm: str = 'case_9_bis'
+    algorithm: str = 'lightslh'
+    algorithm: str = 'salsa'
+    algorithm: str = 'ed25519'
+    algorithm: str = 'streamxor'
+    algorithm: str = 'sha512'
+    
+    library: str = 'cache_transmit'
+    library: str = 'salsa'
+    library: str = 'ed25519'
+    library: str = 'streamxor'
+    library: str = 'sha512'
+    library: str = 'div_test'
+    library: str = 'masked'
+    library: str = 'spectrev4'
     library: str = 'tea'
-    # library: str = 'libsodium'
-    # library: str = 'nacl'
-    # library: str = 'openssl'
-    speculation_window: int = 250
+    library: str = 'spectrev1'
+    library: str = 'spectrev1_gcc_O3'
+    library: str = 'secretbox'
+    library: str = 'poly1305'
+    library: str = 'lightslh'
+
+    speculation_window: int = 200
     nesting_window: int = 50
     check_results: bool = False
 
     # ==============================================================================================
     # Model and tracer
     model: str = 'x86-unicorn'
-
     tracer: str = 'narrow-computation-simplification'
     leakage_name: str = ''
     tracer_options = None
@@ -232,6 +331,9 @@ TRACERS = {
     "constant-time": [
         ("ct", None),
     ],
+}
+
+"""
     "silent-store": [
         ("ss", SilentStoreOptions(only_initialized_memory=False, restrict_values_to_check=None)),
         ("ssi", SilentStoreOptions(only_initialized_memory=True, restrict_values_to_check=None)),
@@ -267,4 +369,5 @@ TRACERS = {
         ("pf-stream", PrefetcherOptions(model="stream", needs_hits=3)),
         ("pf-m1", PrefetcherOptions(model="m1", needs_hits=3, pointer_size=8)),
     ],
-}
+    
+"""

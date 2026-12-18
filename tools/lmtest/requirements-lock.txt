@@ -1,0 +1,25 @@
+# Exact versions LMTest was verified with (Python 3.10, Linux x86-64):
+# salsa run end-to-end with V1 and V4Sized predictors, constant and
+# random inputs. Used by setup.sh only if requirements.txt fails.
+bitarray==3.12.5
+bitstring==4.4.0
+capstone==5.0.9
+funcparserlib==1.0.1
+hy @ git+https://github.com/hylang/hy.git@47ab79ff19db58f3bf81a1837a9c3a9c83963a16
+hyrule @ git+https://github.com/hylang/hyrule.git@bc32a936d917e022f07507fede03c771c59aa73b
+iced-x86==1.21.0
+markdown-it-py==4.4.0
+mdurl==0.1.2
+pexpect==4.9.0
+prettytable==3.18.0
+ptyprocess==0.7.0
+pyelftools==0.33
+pygments==2.21.0
+pyyaml==6.0.5
+recordclass==0.24.1
+rich==15.0.0
+ruamel-yaml==0.19.1
+setuptools==80.10.2
+tibs==0.5.7
+unicorn==2.0.1.post1
+wcwidth==0.9.6

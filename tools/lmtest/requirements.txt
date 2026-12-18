@@ -1,0 +1,30 @@
+# Python dependencies for LMTest, as used by the artifact.
+#
+# "Optimistic" on purpose: only what must be pinned is pinned.
+# Everything else takes the newest release. If a fresh install ever
+# breaks, setup.sh falls back to requirements-lock.txt (the exact
+# versions this artifact was tested with).
+#
+# Needs Python 3.8 - 3.12 (hy at this commit does not support 3.13).
+
+# LMTest's own tracers are written in Hy; these two commits are the
+# ones upstream requires.
+hy @ git+https://github.com/hylang/hy.git@47ab79ff19db58f3bf81a1837a9c3a9c83963a16
+hyrule @ git+https://github.com/hylang/hyrule.git@bc32a936d917e022f07507fede03c771c59aa73b
+
+# unicorn 2.0.1.post1 does `import pkg_resources`, which setuptools
+# removed in version 81. Without this pin LMTest dies at import time
+# with "No module named 'pkg_resources'".
+unicorn==2.0.1.post1
+setuptools<81
+
+recordclass
+pyyaml
+pyelftools
+capstone
+prettytable
+pexpect
+ruamel.yaml
+bitstring
+iced-x86
+rich

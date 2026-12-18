@@ -407,7 +407,7 @@ class SecretBoxInputGenerator(RandomInputGenerator):
     def get_signature(self):
         return {
             "c": SecretOutSameLen("m"),
-            "m": SecretIn(4, 256),
+            "m": PublicIn(4, 256),
             "mlen": LengthOf("m"),
             "n": PublicIn(self.NONCEBYTES),
             "k": SecretIn(self.KEYBYTES),
@@ -427,7 +427,7 @@ class Poly1305InputGenerator(RandomInputGenerator):
     def get_signature(self):
         return {
             "mac": SecretOut(self.BYTES),
-            "m": SecretIn(4, 256),
+            "m": PublicIn(4, 256),
             "mlen": LengthOf("m"),
             "k": SecretIn(self.KEYBYTES),
         }

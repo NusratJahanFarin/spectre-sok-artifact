@@ -1,2 +1,7 @@
 tools/lmtest/leakage-model-testing/
 tools/lmtest/venv/
+
+bench_analysis_results.csv
+pitchfork_results.csv
+results/pitchfork/run-*/
+tools/pitchfork/pitchfork/
